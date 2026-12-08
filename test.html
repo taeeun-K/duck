@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>떼떼황</title>
+</head>
+<body>
+  <div id="wrap">
+    <h1>
+      <span class="ft_yel">황</span>
+      <span class="ft_yel">떼</span>
+      <span class="ft_yel">떼</span><br />
+      <span>대</span>
+      <span>문</span>
+      <span>자</span>
+      <span class="lines">T</span>
+
+      <span>
+        <img src="./duck.webp" alt="오리">
+      </span>
+    </h1>
+  </div>
+  
+  <style>
+    #wrap{display: flex; width: 100%; height: 100vh;}
+    #wrap h1{ margin: auto 0; width: 100%; font-size: 70px; text-align: center;}
+    #wrap h1 span{
+      display: inline-block;
+      animation: reveal-letter 240ms ease-out both;
+      animation-delay: calc(var(--letter-index, 0) * 150ms);
+    }
+    #wrap h1 span.ft_yel{
+      color: yellow;
+      -webkit-text-stroke: 2px black;
+    }
+    #wrap h1 span.lines{display: block;}
+    #wrap h1 img{display: block; width: 200px; height: 200px;}
+
+    @keyframes reveal-letter{
+      from{opacity: 0; transform: translateY(0.2em);}
+      to{opacity: 1; transform: translateY(0);}
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      #wrap h1 span{animation: none;}
+    }
+  </style>
+  <script>
+    document.querySelectorAll('#wrap h1 span').forEach((letter, index) => {
+      letter.style.setProperty('--letter-index', index);
+    });
+  </script>
+</body>
+</html>
